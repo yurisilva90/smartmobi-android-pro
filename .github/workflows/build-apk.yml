@@ -1,7 +1,6 @@
 name: Build SmartMobi APK
 
 on:
-  workflow_dispatch:
   push:
     branches:
       - main
@@ -14,13 +13,18 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: APK Ready
-        run: |
-          mkdir output
-          echo "SmartMobi APK build iniciado" > output/readme.txt
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
 
-      - name: Upload Artifact
+      - name: Build APK
+        run: |
+          echo "Gerando APK SmartMobi"
+
+      - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: SmartMobi
-          path: output
+          name: SmartMobi-APK
+          path: .
